@@ -1,0 +1,117 @@
+.texture-uploader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.texture-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+/* Dropzone */
+.texture-dropzone {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    min-height: 160px;
+    background: var(--color-bg-tertiary);
+}
+
+.texture-dropzone:hover {
+    border-color: var(--color-accent-primary);
+    background: var(--color-bg-hover);
+}
+
+.texture-dropzone.active {
+    border-color: var(--color-accent-primary);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.texture-dropzone.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.dropzone-icon {
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.texture-dropzone:hover .dropzone-icon,
+.texture-dropzone.active .dropzone-icon {
+    color: var(--color-accent-primary);
+}
+
+.dropzone-text {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.dropzone-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Preview */
+.texture-preview {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--color-bg-tertiary);
+}
+
+.texture-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.texture-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.texture-name {
+    font-size: 0.75rem;
+    color: white;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.texture-remove {
+    background: rgba(239, 68, 68, 0.8);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-fast);
+}
+
+.texture-remove:hover {
+    background: var(--color-error);
+}
